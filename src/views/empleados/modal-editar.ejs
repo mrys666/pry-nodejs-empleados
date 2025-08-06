@@ -1,0 +1,175 @@
+<!-- Modal Editar/Eliminar Empleado -->
+<div class="modal fade" id="modalEditarEmpleado-<%= empleado.id_personal %>" tabindex="-1"
+    aria-labelledby="modalLabelEdit-<%= empleado.id_personal %>" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light border-secondary">
+
+            <form action="/empleados/editar/<%= empleado.id_personal %>" method="POST" enctype="multipart/form-data">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title" id="modalLabelEdit-<%= empleado.id_personal %>">
+                        <i class="bi bi-person-lines-fill"></i> Editar Empleado
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row g-3">
+
+                        <!-- Imagen actual y vista previa -->
+                        <div class="col-md-12 text-center">
+                            <label class="form-label d-block fw-semibold">Foto del Empleado</label>
+                            <img id="fotoPreview-<%= empleado.id_personal %>"
+                                src="<%= empleado.foto || 'default.png' %>" alt="Foto" class="img-thumbnail mb-3"
+                                style="max-width: 180px; border-radius: 10px; cursor: pointer;"
+                                onclick="mostrarImagenAmpliada('<%= empleado.foto || 'default.png' %>')">
+                        </div>
+
+                        <!-- Subida de nueva imagen -->
+                        <div class="col-md-12">
+                            <label for="foto" class="form-label">Cambiar Foto</label>
+                            <input type="file" name="foto" class="form-control"
+                                id="inputFoto-<%= empleado.id_personal %>" accept="image/*"
+                                onchange="reemplazarImagen(event, <%= empleado.id_personal %>)">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre</label>
+                            <input name="nombre" type="text" class="form-control bg-dark text-light border-secondary"
+                                value="<%= empleado.nombre %>" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Apellido</label>
+                            <input name="apellido" type="text" class="form-control bg-dark text-light border-secondary"
+                                value="<%= empleado.apellido %>" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">DNI</label>
+                            <input name="dni" type="text" class="form-control bg-dark text-light border-secondary"
+                                value="<%= empleado.dni %>" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Género</label>
+                            <select name="genero" class="form-select bg-dark text-light border-secondary" required>
+                                <option value="Masculino" <%=empleado.genero==='Masculino' ? 'selected' : '' %>
+                                    >Masculino</option>
+                                <option value="Femenino" <%=empleado.genero==='Femenino' ? 'selected' : '' %>>Femenino
+                                </option>
+                                <option value="Otro" <%=empleado.genero==='Otro' ? 'selected' : '' %>>Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Cargo</label>
+                            <input name="cargo" type="text" class="form-control bg-dark text-light border-secondary"
+                                value="<%= empleado.cargo %>" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Fecha de Ingreso</label>
+                            <input name="fecha_ingreso" type="date"
+                                class="form-control bg-dark text-light border-secondary"
+                                value="<%= empleado.fecha_ingreso %>" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Estatus</label>
+                            <select name="estatus" class="form-select bg-dark text-light border-secondary" required>
+                                <option value="Activo" <%=empleado.estatus==='Activo' ? 'selected' : '' %>>Activo
+                                </option>
+                                <option value="Inactivo" <%=empleado.estatus==='Inactivo' ? 'selected' : '' %>>Inactivo
+                                </option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer border-secondary justify-content-between">
+                    <!-- Botón Eliminar (form separado para evitar conflictos) -->
+                    <form action="/empleados/eliminar/<%= empleado.id_personal %>" method="POST"
+                        onsubmit="return confirm('¿Estás seguro de eliminar este empleado?');">
+                        <button type="submit" class="btn btn-outline-danger">
+                            <i class="bi bi-trash-fill"></i> Eliminar
+                        </button>
+                    </form>
+
+                    <!-- Botones secundarios -->
+                    <div>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save-fill"></i> Guardar Cambios
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal para mostrar la imagen en tamaño completo -->
+<div class="modal fade" id="modalFoto-<%= empleado.id_personal %>" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-dark text-light border-secondary">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title">
+                    Foto - <%= empleado.nombre %>
+                        <%= empleado.apellido %>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img src="<%= empleado.foto || 'default.png' %>" alt="Foto" class="img-fluid rounded shadow"
+                    style="max-height: 80vh;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function reemplazarImagen(event, id) {
+        const input = event.target;
+        const preview = document.getElementById(`fotoPreview-${id}`);
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function mostrarImagenAmpliada(src) {
+        const modal = document.createElement("div");
+        modal.style.position = "fixed";
+        modal.style.top = 0;
+        modal.style.left = 0;
+        modal.style.width = "100vw";
+        modal.style.height = "100vh";
+        modal.style.backgroundColor = "rgba(0, 0, 0, 0.8)";
+        modal.style.display = "flex";
+        modal.style.justifyContent = "center";
+        modal.style.alignItems = "center";
+        modal.style.zIndex = "9999";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.style.maxWidth = "90%";
+        img.style.maxHeight = "90%";
+        img.style.border = "5px solid white";
+        img.style.borderRadius = "12px";
+
+        modal.appendChild(img);
+        document.body.appendChild(modal);
+
+        modal.addEventListener("click", () => {
+            document.body.removeChild(modal);
+        });
+    }
+</script>

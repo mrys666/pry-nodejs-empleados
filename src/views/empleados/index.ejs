@@ -1,0 +1,22 @@
+<!-- Vista de Empleados -->
+<div class="container">
+
+    <!-- Botón para abrir el modal -->
+    <div class="mb-3 text-end">
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalAgregarEmpleado">
+            + Agregar Empleado
+        </button>
+    </div>
+
+    <!-- Vistas (tabla y tarjetas) -->
+    <div id="vistaTabla" class="table-responsive">
+        <%- include('tabla-empleados') %>
+    </div>
+
+    <div id="vistaTarjeta" class="d-none">
+        <%- include('tarjetas-empleados') %>
+    </div>
+
+</div>
+
+<!-- Modal para agregar -->

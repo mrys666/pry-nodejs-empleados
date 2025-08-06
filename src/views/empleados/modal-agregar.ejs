@@ -1,0 +1,114 @@
+<!-- Modal Agregar Empleado -->
+<div class="modal fade" id="modalAgregarEmpleado" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+        <div class="modal-content bg-dark text-light border-secondary rounded-4 shadow">
+
+            <!-- IMPORTANTE: enctype para enviar imagen -->
+            <form action="/empleados/agregar" method="POST" enctype="multipart/form-data">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="modalLabel">
+                        <i class="bi bi-person-plus-fill me-2"></i>Agregar Nuevo Empleado
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row g-4">
+
+                        <!-- Foto y previsualización -->
+                        <div class="col-12 text-center">
+                            <label class="form-label fw-semibold">Foto del Empleado</label><br>
+                            <img id="previewFotoAgregar" src="/uploads/foto-default.webp" alt="Vista previa"
+                                class="img-thumbnail mb-3 shadow-sm" style="max-width: 150px; border-radius: 10px;">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="foto" class="form-label">Seleccionar Foto (JPG, PNG)</label>
+                            <input type="file" name="foto" id="inputFotoAgregar" accept="image/*"
+                                class="form-control form-control-sm bg-dark text-light border-secondary"
+                                onchange="vistaPreviaFotoAgregar(event)">
+                        </div>
+
+                        <!-- Nombre y Apellido -->
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre</label>
+                            <input name="nombre" type="text"
+                                class="form-control form-control-sm bg-dark text-light border-secondary"
+                                placeholder="Ej. Juan" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Apellido</label>
+                            <input name="apellido" type="text"
+                                class="form-control form-control-sm bg-dark text-light border-secondary"
+                                placeholder="Ej. Pérez" required>
+                        </div>
+
+                        <!-- DNI y Género -->
+                        <div class="col-md-6">
+                            <label class="form-label">DNI</label>
+                            <input name="dni" type="text"
+                                class="form-control form-control-sm bg-dark text-light border-secondary" maxlength="12"
+                                placeholder="Ej. 12345678" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Género</label>
+                            <select name="genero" class="form-select form-select-sm bg-dark text-light border-secondary"
+                                required>
+                                <option value="">Seleccione</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <!-- Cargo y Fecha -->
+                        <div class="col-md-6">
+                            <label class="form-label">Cargo</label>
+                            <input name="cargo" type="text"
+                                class="form-control form-control-sm bg-dark text-light border-secondary"
+                                placeholder="Ej. Administrador" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Fecha de Ingreso</label>
+                            <input name="fecha_ingreso" type="date"
+                                class="form-control form-control-sm bg-dark text-light border-secondary" required>
+                        </div>
+
+                        <!-- Estatus -->
+                        <div class="col-md-6">
+                            <label class="form-label">Estatus</label>
+                            <select name="estatus"
+                                class="form-select form-select-sm bg-dark text-light border-secondary" required>
+                                <option value="">Seleccione</option>
+                                <option value="Activo">Activo</option>
+                                <option value="Inactivo">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-secondary justify-content-between">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="bi bi-check-circle me-1"></i>Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function vistaPreviaFotoAgregar(event) {
+        const input = event.target;
+        const preview = document.getElementById("previewFotoAgregar");
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
