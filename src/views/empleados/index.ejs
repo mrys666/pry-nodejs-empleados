@@ -1,22 +1,49 @@
 <!-- Vista de Empleados -->
-<div class="container">
+<div class="container py-3">
 
-    <!-- Botón para abrir el modal -->
-    <div class="mb-3 text-end">
+    <!-- Título y Botón Agregar -->
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center mb-3">
+        <h2 class="text-light mb-3 mb-sm-0">Gestión de Empleados</h2>
         <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalAgregarEmpleado">
-            + Agregar Empleado
+            <i class="bi bi-person-plus-fill"></i> Agregar
+        </button>
+    </div>
+
+    <!-- Botones para alternar vistas -->
+    <div class="d-flex justify-content-center gap-2 mb-4">
+        <button class="btn btn-outline-light d-flex align-items-center gap-1" onclick="mostrarVista('tabla')">
+            <i class="bi bi-table"></i> Tabla
+        </button>
+        <button class="btn btn-outline-light d-flex align-items-center gap-1" onclick="mostrarVista('tarjeta')">
+            <i class="bi bi-grid-3x3-gap-fill"></i> Tarjetas
         </button>
     </div>
 
     <!-- Vistas (tabla y tarjetas) -->
-    <div id="vistaTabla" class="table-responsive">
+    <div id="vista-tabla" class="table-responsive">
         <%- include('tabla-empleados') %>
     </div>
 
-    <div id="vistaTarjeta" class="d-none">
+    <div id="vista-tabla" class="d-none">
         <%- include('tarjetas-empleados') %>
     </div>
 
+    <!-- Modal Agregar -->
+    <%- include('modal-agregar') %>
+
 </div>
 
-<!-- Modal para agregar -->
+<script>
+    function mostrarVista(vista) {
+        const tabla = document.getElementById('vista-tabla');
+        const tarjeta = document.getElementById('vista-tarjeta');
+
+        if (vista === 'tabla') {
+            tabla.classList.remove('d-none');
+            tarjeta.classList.add('d-none');
+        } else {
+            tarjeta.classList.remove('d-none');
+            tabla.classList.add('d-none');
+        }
+    }
+</script>

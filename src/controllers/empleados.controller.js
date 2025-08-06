@@ -2,6 +2,15 @@ const fs = require('fs');
 const path = require('path');
 const Empleado = require('../models/Empleado');
 
+const indexEmpleados = async (req, res) => {
+    try {
+        const empleados = await Empleado.findAll();
+        res.render('empleados/index', { empleados })
+    } catch (error) {
+        console.error(error)
+        res.status(500).send('Error al obtener empleados');
+    }
+}
 
 const getEmpleadosTabla = async (req, res) => {
     try {
@@ -78,6 +87,7 @@ const eliminarEmpleado = async (req, res) => {
 
 
 module.exports = {
+    indexEmpleados,
     getEmpleadosTabla,
     getEmpleadosTarjetas,
     agregarEmpleado,

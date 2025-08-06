@@ -1,40 +1,31 @@
-<div class="container py-4">
-    <h2 class="mb-4 text-center">Listado de Empleados (Tabla)</h2>
-
-    <%- include('agregar-button') %>
-
-        <div class="table-responsive">
-            <table
-                class="table table-sm table-bordered table-hover table-striped align-middle text-center w-auto mx-auto">
-                <thead class="table-dark">
-                    <tr>
-                        <th class="text-nowrap">Nombre</th>
-                        <th class="text-nowrap">Cargo</th>
-                        <th class="text-nowrap">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <% empleados.forEach(empleado=> { %>
-                        <tr>
-                            <td class="text-nowrap">
-                                <%= empleado.nombre %>
-                                    <%= empleado.apellido %>
-                            </td>
-                            <td class="text-nowrap">
-                                <%= empleado.cargo %>
-                            </td>
-                            <td class="text-nowrap">
-                                <button class="btn btn-outline-secondary btn-sm" title="Ver/Editar"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#modalEditarEmpleado-<%= empleado.id_personal %>">
-                                    <i class="bi bi-eye"></i>
-                                </button>
-
-                                <%- include('modal-editar', { empleado }) %>
-                            </td>
-                        </tr>
-                        <% }) %>
-                </tbody>
-            </table>
-        </div>
+<div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle shadow-sm rounded overflow-hidden">
+        <thead class="table-dark text-center">
+            <tr>
+                <th class="text-nowrap">Nombre</th>
+                <th class="text-nowrap">Cargo</th>
+                <th class="text-nowrap">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% empleados.forEach(empleado=> { %>
+                <tr class="text-center">
+                    <td class="text-nowrap fw-semibold text-light bg-black">
+                        <%= empleado.nombre %>
+                            <%= empleado.apellido %>
+                    </td>
+                    <td class="text-nowrap text-light bg-black">
+                        <%= empleado.cargo %>
+                    </td>
+                    <td class="text-nowrap bg-black">
+                        <button class="btn btn-outline-light btn-sm rounded-circle" title="Ver / Editar"
+                            data-bs-toggle="modal" data-bs-target="#modalEditarEmpleado-<%= empleado.id_personal %>">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <%- include('modal-editar', { empleado }) %>
+                    </td>
+                </tr>
+                <% }) %>
+        </tbody>
+    </table>
 </div>
