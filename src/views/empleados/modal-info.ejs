@@ -16,9 +16,8 @@
                     <div class="employee-photo-container mx-auto">
                         <img src="<%= empleado.foto || '/uploads/foto-default.webp' %>"
                             alt="Foto de <%= empleado.nombre %>" class="employee-photo"
-                            onclick="mostrarImagenAmpliada('<%= empleado.foto || '/uploads/foto-default.webp' %>')">
+                            onclick="mostrarImagenAmpliada(this)">
                     </div>
-
                 </div>
 
                 <!-- Información del empleado -->
@@ -209,7 +208,8 @@
 
 <script>
     // Función para mostrar imagen ampliada
-    function mostrarImagenAmpliada(src) {
+    function mostrarImagenAmpliada(imgElement) {
+        const src = imgElement.src;
         const modal = document.createElement("div");
         modal.style.position = "fixed";
         modal.style.top = 0;

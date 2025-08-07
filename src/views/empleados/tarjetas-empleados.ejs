@@ -1,17 +1,18 @@
 <div class="container py-4">
-
     <div class="row g-3">
         <% empleados.forEach(empleado=> { %>
             <div class="col-6 col-sm-4 col-md-3 col-lg-2">
-                <!-- Tarjeta clickeable -->
+                <!-- Tarjeta clickeable - Mismo diseño anterior pero abre modal-info -->
                 <div class="card card-grid text-center shadow-sm border-0 bg-dark text-light" role="button"
-                    data-bs-toggle="modal" data-bs-target="#modalEditarEmpleado-<%= empleado.id_personal %>">
+                    data-bs-toggle="modal" data-bs-target="#modalInfoEmpleado-<%= empleado.id_personal %>">
 
-                    <!-- Foto -->
-                    <img src="<%= empleado.foto || '/img/default.png' %>" class="card-img-top img-fluid"
-                        alt="Foto <%= empleado.nombre %>" style="object-fit: cover; height: 140px;">
+                    <!-- Foto - Manteniendo el mismo estilo -->
+                    <div class="employee-photo-container mx-auto mt-2" style="width: 100px; height: 100px;">
+                        <img src="<%= empleado.foto || '/img/default.png' %>" class="employee-photo img-fluid"
+                            alt="Foto <%= empleado.nombre %>" style="object-fit: cover; width: 100%; height: 100%;">
+                    </div>
 
-                    <!-- Cuerpo -->
+                    <!-- Cuerpo - Mismo diseño -->
                     <div class="card-body p-2">
                         <p class="mb-1 fw-semibold">
                             <%= empleado.nombre %>
@@ -23,9 +24,44 @@
                     </div>
                 </div>
 
-                <!-- Modal de edición (importante incluir aquí) -->
-                <%- include('modal-editar', { empleado }) %>
+                <!-- Incluir modal de información -->
+                <%- include('modal-info', { empleado }) %>
             </div>
             <% }) %>
     </div>
 </div>
+
+<style>
+    /* Estilos para mantener la apariencia anterior */
+    .card-grid {
+        transition: all 0.2s ease;
+        border-radius: 8px;
+        overflow: hidden;
+        height: 100%;
+        cursor: pointer;
+    }
+
+    .card-grid:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .employee-photo-container {
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid #444;
+        margin: 0 auto;
+    }
+
+    /* Ajustes responsivos */
+    @media (max-width: 576px) {
+        .card-body {
+            padding: 0.5rem;
+        }
+
+        .employee-photo-container {
+            width: 80px;
+            height: 80px;
+        }
+    }
+</style>

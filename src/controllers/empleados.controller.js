@@ -12,26 +12,6 @@ const indexEmpleados = async (req, res) => {
     }
 }
 
-const getEmpleadosTabla = async (req, res) => {
-    try {
-        const empleados = await Empleado.findAll();
-        res.render('empleados/tabla-empleados', { empleados })
-    } catch (error) {
-        console.error(error)
-        res.status(500).send('Error al obtener empleados');
-    }
-}
-
-const getEmpleadosTarjetas = async (req, res) => {
-    try {
-        const empleados = await Empleado.findAll();
-        res.render('empleados/tarjetas-empleados', { empleados })
-    } catch (error) {
-        console.error(error)
-        res.status(500).send('Error al obtener empleados');
-    }
-}
-
 const agregarEmpleado = async (req, res) => {
     console.log(req.body);
     try {
@@ -56,7 +36,7 @@ const editarEmpleado = async (req, res) => {
             updateData.foto = `/uploads/${req.file.filename}`;
         }
         await Empleado.update(updateData, { where: { id_personal: id } });
-        res.redirect('/empleados/tabla');
+        res.redirect('/empleados/');
     } catch (error) {
         console.log(err);
         res.status(500).send('Error al editar empleado')
@@ -88,8 +68,6 @@ const eliminarEmpleado = async (req, res) => {
 
 module.exports = {
     indexEmpleados,
-    getEmpleadosTabla,
-    getEmpleadosTarjetas,
     agregarEmpleado,
     editarEmpleado,
     eliminarEmpleado

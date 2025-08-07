@@ -34,6 +34,11 @@
 </div>
 
 <script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const vistaGuardad = localStorage.getItem('vistaEmpleados') || 'tabla';
+        mostrarVista(vistaGuardad);
+    });
     function mostrarVista(vista) {
         const tabla = document.getElementById('vista-tabla');
         const tarjeta = document.getElementById('vista-tarjeta');
@@ -45,5 +50,6 @@
             tarjeta.classList.remove('d-none');
             tabla.classList.add('d-none');
         }
+        localStorage.setItem('vistaEmpleados', vista);
     }
 </script>
