@@ -1,58 +1,60 @@
-<!-- Modal Editar/Eliminar Empleado -->
+<!-- Modal Editar Empleado -->
 <div class="modal fade" id="modalEditarEmpleado-<%= empleado.id_personal %>" tabindex="-1"
     aria-labelledby="modalLabelEdit-<%= empleado.id_personal %>" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content bg-dark text-light border-secondary">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-edit-employee">
+        <div class="modal-content bg-dark text-light border-secondary rounded-4">
 
             <form action="/empleados/editar/<%= empleado.id_personal %>" method="POST" enctype="multipart/form-data">
-                <div class="modal-header border-secondary">
-                    <h5 class="modal-title" id="modalLabelEdit-<%= empleado.id_personal %>">
-                        <i class="bi bi-person-lines-fill"></i> Editar Empleado
+                <div class="modal-header text-white py-2">
+                    <h5 class="modal-title fs-6" id="modalLabelEdit-<%= empleado.id_personal %>">
+                        <i class="bi bi-pencil-square me-2"></i> Editar Empleado
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
 
-                <div class="modal-body">
-                    <div class="row g-3">
+                <div class="modal-body p-2">
+                    <div class="form-grid">
 
-                        <!-- Imagen actual y vista previa -->
-                        <div class="col-md-12 text-center">
-                            <label class="form-label d-block fw-semibold">Foto del Empleado</label>
-                            <img id="fotoPreview-<%= empleado.id_personal %>"
-                                src="<%= empleado.foto || 'default.png' %>" alt="Foto" class="img-thumbnail mb-3"
-                                style="max-width: 180px; border-radius: 10px; cursor: pointer;"
-                                onclick="mostrarImagenAmpliada('<%= empleado.foto || 'default.png' %>')">
+                        <!-- Foto del empleado -->
+                        <div class="form-grid-item text-center" style="grid-column: span 2;">
+                            <label class="form-label fw-semibold">Foto del Empleado</label><br>
+                            <div class="employee-photo-container" style="cursor: pointer;">
+                                <img id="fotoPreview-<%= empleado.id_personal %>"
+                                    src="<%= empleado.foto || '/uploads/foto-default.webp' %>" alt="Foto"
+                                    class="employee-photo">
+                                <input type="file" name="foto" id="inputFoto-<%= empleado.id_personal %>"
+                                    accept="image/*" style="display: none;"
+                                    onchange="reemplazarImagen(event, <%= empleado.id_personal %>)">
+                            </div>
+                            <small class="text-muted">Haz clic en la imagen para cambiar</small>
                         </div>
 
-                        <!-- Subida de nueva imagen -->
-                        <div class="col-md-12">
-                            <label for="foto" class="form-label">Cambiar Foto</label>
-                            <input type="file" name="foto" class="form-control"
-                                id="inputFoto-<%= empleado.id_personal %>" accept="image/*"
-                                onchange="reemplazarImagen(event, <%= empleado.id_personal %>)">
-                        </div>
-
-                        <div class="col-md-6">
+                        <!-- Campos del formulario -->
+                        <div class="form-grid-item">
                             <label class="form-label">Nombre</label>
-                            <input name="nombre" type="text" class="form-control bg-dark text-light border-secondary"
-                                value="<%= empleado.nombre %>" required>
+                            <input name="nombre" type="text"
+                                class="form-control form-control-sm bg-dark text-light border-secondary"
+                                value="<%= empleado.nombre %>" required style="--bs-placeholder-color: white;">
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="form-grid-item">
                             <label class="form-label">Apellido</label>
-                            <input name="apellido" type="text" class="form-control bg-dark text-light border-secondary"
-                                value="<%= empleado.apellido %>" required>
+                            <input name="apellido" type="text"
+                                class="form-control form-control-sm bg-dark text-light border-secondary"
+                                value="<%= empleado.apellido %>" required style="--bs-placeholder-color: white;">
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="form-grid-item">
                             <label class="form-label">DNI</label>
-                            <input name="dni" type="text" class="form-control bg-dark text-light border-secondary"
-                                value="<%= empleado.dni %>" required>
+                            <input name="dni" type="text"
+                                class="form-control form-control-sm bg-dark text-light border-secondary"
+                                value="<%= empleado.dni %>" required style="--bs-placeholder-color: white;">
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="form-grid-item">
                             <label class="form-label">Género</label>
-                            <select name="genero" class="form-select bg-dark text-light border-secondary" required>
+                            <select name="genero" class="form-select form-select-sm bg-dark text-light border-secondary"
+                                required>
                                 <option value="Masculino" <%=empleado.genero==='Masculino' ? 'selected' : '' %>
                                     >Masculino</option>
                                 <option value="Femenino" <%=empleado.genero==='Femenino' ? 'selected' : '' %>>Femenino
@@ -61,77 +63,144 @@
                             </select>
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="form-grid-item">
                             <label class="form-label">Cargo</label>
-                            <input name="cargo" type="text" class="form-control bg-dark text-light border-secondary"
-                                value="<%= empleado.cargo %>" required>
+                            <input name="cargo" type="text"
+                                class="form-control form-control-sm bg-dark text-light border-secondary"
+                                value="<%= empleado.cargo %>" required style="--bs-placeholder-color: white;">
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="form-grid-item">
                             <label class="form-label">Fecha de Ingreso</label>
                             <input name="fecha_ingreso" type="date"
-                                class="form-control bg-dark text-light border-secondary"
+                                class="form-control form-control-sm bg-dark text-light border-secondary"
                                 value="<%= empleado.fecha_ingreso %>" required>
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="form-grid-item">
                             <label class="form-label">Estatus</label>
-                            <select name="estatus" class="form-select bg-dark text-light border-secondary" required>
+                            <select name="estatus"
+                                class="form-select form-select-sm bg-dark text-light border-secondary" required>
                                 <option value="Activo" <%=empleado.estatus==='Activo' ? 'selected' : '' %>>Activo
                                 </option>
                                 <option value="Inactivo" <%=empleado.estatus==='Inactivo' ? 'selected' : '' %>>Inactivo
                                 </option>
                             </select>
                         </div>
-
                     </div>
                 </div>
 
-                <div class="modal-footer border-secondary justify-content-between">
-                    <!-- Botón Eliminar (form separado para evitar conflictos) -->
-                    <form action="/empleados/eliminar/<%= empleado.id_personal %>" method="POST"
-                        onsubmit="return confirm('¿Estás seguro de eliminar este empleado?');">
-                        <button type="submit" class="btn btn-outline-danger">
-                            <i class="bi bi-trash-fill"></i> Eliminar
-                        </button>
-                    </form>
-
-                    <!-- Botones secundarios -->
-                    <div>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                            Cancelar
-                        </button>
-                        <button type="submit" class="btn btn-success">
-                            <i class="bi bi-save-fill"></i> Guardar Cambios
-                        </button>
-                    </div>
+                <div class="modal-footer border-secondary py-2 justify-content-end">
+                    <button type="button" class="btn btn-sm btn-secondary me-2" data-bs-dismiss="modal">
+                        <i class="bi bi-x-lg me-1"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        <i class="bi bi-save me-1"></i> Guardar Cambios
+                    </button>
                 </div>
             </form>
-
         </div>
     </div>
 </div>
 
-<!-- Modal para mostrar la imagen en tamaño completo -->
-<div class="modal fade" id="modalFoto-<%= empleado.id_personal %>" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content bg-dark text-light border-secondary">
-            <div class="modal-header border-secondary">
-                <h5 class="modal-title">
-                    Foto - <%= empleado.nombre %>
-                        <%= empleado.apellido %>
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body text-center">
-                <img src="<%= empleado.foto || 'default.png' %>" alt="Foto" class="img-fluid rounded shadow"
-                    style="max-height: 80vh;">
-            </div>
-        </div>
-    </div>
-</div>
+<style>
+    /* Estilos específicos para el modal de editar empleado */
+    .modal-edit-employee {
+        max-width: 800px;
+    }
+
+    .employee-photo-container {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid #444;
+        margin: 0 auto 15px;
+        position: relative;
+    }
+
+    .employee-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .form-grid-item {
+        margin-bottom: 0;
+    }
+
+    /* Ajustes para móviles */
+    @media (max-width: 768px) {
+        .modal-edit-employee {
+            margin: 0.5rem;
+            max-width: 100%;
+            width: auto;
+        }
+
+        .form-grid {
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 0.35rem 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .modal-body {
+            padding: 1rem;
+        }
+
+        .employee-photo-container {
+            width: 80px;
+            height: 80px;
+        }
+    }
+
+    /* Ajustes para pantallas muy pequeñas */
+    @media (max-width: 360px) {
+        .form-grid {
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: 0.8rem;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 0.3rem 0.5rem;
+            font-size: 0.8rem;
+        }
+    }
+
+    /* Ajustes para tablets */
+    @media (min-width: 769px) and (max-width: 992px) {
+        .modal-edit-employee {
+            max-width: 90%;
+        }
+    }
+
+    /* Color del placeholder */
+    .form-control::placeholder {
+        color: white !important;
+        opacity: 0.7;
+    }
+</style>
 
 <script>
+    // Función para reemplazar la imagen
     function reemplazarImagen(event, id) {
         const input = event.target;
         const preview = document.getElementById(`fotoPreview-${id}`);
@@ -145,31 +214,11 @@
         }
     }
 
-    function mostrarImagenAmpliada(src) {
-        const modal = document.createElement("div");
-        modal.style.position = "fixed";
-        modal.style.top = 0;
-        modal.style.left = 0;
-        modal.style.width = "100vw";
-        modal.style.height = "100vh";
-        modal.style.backgroundColor = "rgba(0, 0, 0, 0.8)";
-        modal.style.display = "flex";
-        modal.style.justifyContent = "center";
-        modal.style.alignItems = "center";
-        modal.style.zIndex = "9999";
-
-        const img = document.createElement("img");
-        img.src = src;
-        img.style.maxWidth = "90%";
-        img.style.maxHeight = "90%";
-        img.style.border = "5px solid white";
-        img.style.borderRadius = "12px";
-
-        modal.appendChild(img);
-        document.body.appendChild(modal);
-
-        modal.addEventListener("click", () => {
-            document.body.removeChild(modal);
+    // Activar el input file al hacer clic en la imagen
+    document.querySelectorAll('.employee-photo-container').forEach(container => {
+        container.addEventListener('click', function () {
+            const id = this.querySelector('img').id.split('-')[1];
+            document.getElementById(`inputFoto-${id}`).click();
         });
-    }
+    });
 </script>

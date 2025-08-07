@@ -8,6 +8,6 @@ router.get('/tabla', controller.getEmpleadosTabla);
 router.get('/tarjetas', controller.getEmpleadosTarjetas);
 router.post('/agregar', upload.single('foto'), controller.agregarEmpleado);
 router.post('/editar/:id', upload.single('foto'), controller.editarEmpleado);
-router.get('/eliminar/:id', controller.eliminarEmpleado);
+router.post('/eliminar/:id', controller.eliminarEmpleado);
 
 module.exports = router;

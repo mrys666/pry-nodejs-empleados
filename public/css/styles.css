@@ -7,17 +7,6 @@ h2 {
     font-weight: 600;
 }
 
-/* Estilo para acciones en tablas (ej. editar/eliminar) */
-.table-actions a {
-    margin-right: 10px;
-    text-decoration: none;
-    color: #0d6efd;
-}
-
-.table-actions a:hover {
-    text-decoration: underline;
-}
-
 /* Estructura general */
 html,
 body {
@@ -88,18 +77,8 @@ main {
     font-size: 0.8rem;
 }
 
-.table td,
-.table th {
-    white-space: nowrap;
-    padding: 0.4rem 0.6rem;
-    vertical-align: middle;
-    text-align: center;
-    border-color: #444;
-}
 
-.table tbody tr:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-}
+
 
 .btn-outline-light:hover {
     background-color: #ffffff22;

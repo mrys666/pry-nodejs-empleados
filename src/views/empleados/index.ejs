@@ -12,19 +12,19 @@
     <!-- Botones para alternar vistas -->
     <div class="d-flex justify-content-center gap-2 mb-4">
         <button class="btn btn-outline-light d-flex align-items-center gap-1" onclick="mostrarVista('tabla')">
-            <i class="bi bi-table"></i> Tabla
+            <i class="bi bi-table"></i>
         </button>
         <button class="btn btn-outline-light d-flex align-items-center gap-1" onclick="mostrarVista('tarjeta')">
-            <i class="bi bi-grid-3x3-gap-fill"></i> Tarjetas
+            <i class="bi bi-grid-3x3-gap-fill"></i>
         </button>
     </div>
 
     <!-- Vistas (tabla y tarjetas) -->
-    <div id="vista-tabla" class="table-responsive">
+    <div id="vista-tabla" class="table-container">
         <%- include('tabla-empleados') %>
     </div>
 
-    <div id="vista-tabla" class="d-none">
+    <div id="vista-tarjeta" class="d-none">
         <%- include('tarjetas-empleados') %>
     </div>
 

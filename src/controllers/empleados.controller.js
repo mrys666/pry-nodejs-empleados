@@ -39,7 +39,7 @@ const agregarEmpleado = async (req, res) => {
         const foto = req.file ? `/uploads/${req.file.filename}` : null;
 
         await Empleado.create({ nombre, apellido, dni, genero, cargo, fecha_ingreso, estatus, foto });
-        res.redirect('/empleados/tabla');
+        res.redirect('/empleados/');
     } catch (error) {
         console.error(error);
         res.status(500).send('Error al agregar empleado')
@@ -77,7 +77,7 @@ const eliminarEmpleado = async (req, res) => {
             }
         }
         await empleado.destroy()
-        res.redirect('/empleados/tabla')
+        res.redirect('/empleados/');
     } catch (error) {
         console.error('Error al eliminar empleado: ', error);
         res.status(500).send('Error al eliminar empleado');
